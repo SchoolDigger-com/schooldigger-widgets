@@ -2,8 +2,8 @@
 Contributors: schooldigger
 Tags: school, education, widgets, ranking, K-12
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 1.0.6
+Tested up to: 7.2
+Stable tag: 1.0.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,10 @@ This uses [@wordpress/scripts](https://developer.wordpress.org/block-editor/refe
 
 == Changelog ==
 
+= 1.0.7 =
+* Fixed the block's icons not showing inside the block editor (the editor now loads the WordPress icon font for the block)
+* Tested against WordPress 7.2
+
 = 1.0.6 =
 * Tested against WordPress 7.1
 * Updated the Nearby Schools Map "State" setting: it is now labelled "Limit to State" and is optional. Leaving it blank returns schools from neighboring states, which gives better results near a state line.
@@ -124,6 +128,9 @@ This uses [@wordpress/scripts](https://developer.wordpress.org/block-editor/refe
 * Settings page with App ID configuration and account management links
 
 == Upgrade Notice ==
+
+= 1.0.7 =
+Fixes the block's icons not showing in the block editor.
 
 = 1.0.0 =
 Initial release.
