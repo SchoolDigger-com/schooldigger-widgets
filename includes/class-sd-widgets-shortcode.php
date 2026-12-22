@@ -83,11 +83,15 @@ function sd_widgets_render_container( $widget_type, $app_id, $config, $params, $
         $html .= ' data-config="' . esc_attr( $config ) . '"';
     }
 
+    if ( ! is_array( $params ) ) {
+        $params = array();
+    }
+
     foreach ( $params as $key => $value ) {
         if ( in_array( $key, $reserved, true ) ) {
             continue;
         }
-        if ( '' === $value || null === $value ) {
+        if ( '' === $value || ! is_scalar( $value ) ) {
             continue;
         }
 
@@ -99,7 +103,14 @@ function sd_widgets_render_container( $widget_type, $app_id, $config, $params, $
             $data_key = $key;
         }
 
-        $html .= ' data-' . esc_attr( $data_key ) . '="' . esc_attr( $value ) . '"';
+        // Block param names come from post content, and esc_attr() does not make
+        // a string safe as an attribute NAME (spaces and "=" pass through).
+        // Drop anything that is not a plain attribute name.
+        if ( ! preg_match( '/^[a-z0-9_-]+\z/', (string) $data_key ) ) {
+            continue;
+        }
+
+        $html .= ' data-' . esc_attr( $data_key ) . '="' . esc_attr( (string) $value ) . '"';
     }
 
     $html .= '></div>';
